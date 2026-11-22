@@ -336,14 +336,17 @@ input:focus-visible {
   border-radius: 50%;
   background: color-mix(in srgb, var(--color-bg), transparent 6%);
   color: var(--color-text);
-  font-family: var(--font-family-serif);
-  font-size: 0.95rem;
-  line-height: 1;
   cursor: pointer;
   backdrop-filter: blur(6px);
   transition:
     color var(--duration-fast) ease,
     border-color var(--duration-fast) ease;
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 17px;
+  height: 17px;
 }
 
 .theme-toggle:hover {
