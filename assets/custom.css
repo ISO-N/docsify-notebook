@@ -1,0 +1,370 @@
+/* =========================================================
+   读书笔记 · 自定义主题
+   亮色：纸墨绿调；暗色：夜读墨绿
+   ========================================================= */
+
+:root {
+  /* 字体 */
+  --font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-serif: "Songti SC", "STSong", "Noto Serif CJK SC",
+    "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-family-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
+    Consolas, "DejaVu Sans Mono", monospace;
+
+  /* 版式 */
+  --font-size: 16px;
+  --line-height: 1.85;
+  --content-max-width: 43rem;
+  --content-margin-inline: clamp(20px, 4vw, 56px);
+  --margin-block: 1.1rem;
+  --border-radius: 5px;
+
+  /* 亮色 */
+  --color-bg: #f4f5f0;
+  --color-text: #242a27;
+  --theme-color: #3c6653;
+  --strong-color: color-mix(in srgb, var(--color-text), black 30%);
+  --heading-color: var(--color-text);
+  --heading-font-weight: 600;
+
+  --link-color: var(--theme-color);
+  --link-color-hover: color-mix(in srgb, var(--theme-color), black 18%);
+  --link-underline-color: color-mix(in srgb, var(--theme-color), transparent 62%);
+  --link-underline-color-hover: var(--theme-color);
+  --link-underline-thickness: 1px;
+
+  /* 侧边栏 */
+  --sidebar-width: 272px;
+  --sidebar-bg: var(--color-bg);
+  --sidebar-border-color: #d8ddd5;
+  --sidebar-name-font-family: var(--font-family-serif);
+  --sidebar-name-font-size: 1.45rem;
+  --sidebar-name-font-weight: 600;
+  --sidebar-name-color: var(--color-text);
+  --sidebar-name-margin: 1.9rem 20px 1rem;
+  --sidebar-link-spacing: 0.5em;
+  --sidebar-link-color: color-mix(in srgb, var(--color-text), transparent 12%);
+  --sidebar-link-color-active: var(--theme-color);
+  --sidebar-group-title-color: color-mix(in srgb, var(--color-text), transparent 45%);
+  --sidebar-group-title-font-size: 0.78rem;
+  --sidebar-group-title-font-weight: 600;
+  --sidebar-group-title-spacing: 0.4em;
+
+  /* 引用、代码、表格 */
+  --blockquote-bg: transparent;
+  --blockquote-border-color: color-mix(in srgb, var(--theme-color), transparent 45%);
+  --blockquote-border-width: 0 0 0 2px;
+  --blockquote-border-radius: 0;
+  --blockquote-color: color-mix(in srgb, var(--color-text), transparent 25%);
+  --blockquote-padding: 0.15em 0 0.15em 1.25em;
+
+  --code-bg: color-mix(in srgb, var(--color-text), var(--color-bg) 94%);
+  --code-color: color-mix(in srgb, var(--color-text), black 5%);
+  --table-row-alt-bg: color-mix(in srgb, var(--color-text), var(--color-bg) 96%);
+
+  --form-element-bg: var(--color-bg);
+  --form-element-border-color: #ccd3cb;
+  --form-element-border-radius: 6px;
+
+  --navbar-height: 3.5em;
+  --scroll-padding-top: 5rem;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-bg: #141a17;
+  --color-text: #dde3da;
+  --theme-color: #8fbba5;
+  --strong-color: color-mix(in srgb, var(--color-text), white 30%);
+  --link-color-hover: color-mix(in srgb, var(--theme-color), white 15%);
+
+  --sidebar-border-color: #2a342e;
+  --sidebar-group-title-color: color-mix(in srgb, var(--color-text), transparent 42%);
+
+  --blockquote-border-color: color-mix(in srgb, var(--theme-color), transparent 55%);
+  --code-bg: #1c2420;
+  --code-color: #dde3da;
+  --table-row-alt-bg: #1a211d;
+  --form-element-border-color: #39453e;
+
+  --mark-bg: #46592f;
+  --mark-color: #eef3e8;
+
+  --codeblock-comment: #7d8f83;
+  --codeblock-function: #e3a08d;
+  --codeblock-keyword: #a8c98f;
+  --codeblock-operator: #d8b98a;
+  --codeblock-punctuation: #93a29a;
+  --codeblock-selector: #d8b98a;
+  --codeblock-tag: #e3a08d;
+  --codeblock-variable: #d8b98a;
+  color-scheme: dark;
+}
+
+/* 基础 */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--theme-color), transparent 75%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-mono-4) transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--theme-color);
+  outline-offset: 2px;
+}
+
+/* ---------- 侧边栏 ---------- */
+.sidebar {
+  border-right: 1px solid var(--sidebar-border-color);
+}
+
+.sidebar .app-name {
+  text-align: left;
+  letter-spacing: 0.06em;
+}
+
+.sidebar-nav .group-title,
+.sidebar-nav li > p {
+  font-family: var(--font-family-serif);
+}
+
+.sidebar-nav a {
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+.sidebar-nav a:hover {
+  color: var(--theme-color);
+}
+
+.sidebar .search {
+  margin: 0.2rem 20px 1.2rem;
+}
+
+.sidebar .search input {
+  padding-block: 0.45em;
+  font-size: 0.88rem;
+}
+
+.sidebar .search input::placeholder {
+  color: color-mix(in srgb, var(--color-text), transparent 55%);
+}
+
+/* ---------- 正文 ---------- */
+.markdown-section {
+  padding-bottom: 4rem;
+}
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3,
+.markdown-section h4,
+.markdown-section h5 {
+  font-family: var(--font-family-serif);
+  color: var(--heading-color);
+  letter-spacing: 0.01em;
+}
+
+.markdown-section h1 {
+  font-size: 1.8rem;
+  line-height: 1.45;
+  padding-bottom: 0.6em;
+  margin-bottom: 1.5em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.markdown-section h2 {
+  font-size: 1.32rem;
+  line-height: 1.5;
+  margin-top: 2.6em;
+}
+
+.markdown-section h3 {
+  font-size: 1.1rem;
+  line-height: 1.55;
+  margin-top: 2em;
+}
+
+.markdown-section h4 {
+  font-size: 1rem;
+}
+
+.markdown-section p,
+.markdown-section li {
+  line-height: 1.9;
+}
+
+.markdown-section a {
+  text-underline-offset: 3px;
+}
+
+.markdown-section blockquote {
+  overflow: visible;
+}
+
+.markdown-section blockquote p {
+  margin-block: 0.35em;
+}
+
+.markdown-section pre {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.markdown-section code {
+  font-size: 0.88em;
+}
+
+.markdown-section hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.markdown-section img {
+  border-radius: 4px;
+}
+
+.markdown-section table {
+  display: table;
+  width: 100%;
+  font-size: 0.94rem;
+}
+
+.markdown-section th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.markdown-section th,
+.markdown-section td {
+  padding: 0.55em 0.75em;
+  border-color: var(--border-color);
+}
+
+/* ---------- 书籍导读页的目录 ---------- */
+.markdown-section .book-meta {
+  margin-top: -0.9em;
+  color: color-mix(in srgb, var(--color-text), transparent 42%);
+  font-size: 0.9rem;
+}
+
+.markdown-section .book-toc {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.markdown-section .book-toc li {
+  margin: 0;
+}
+
+.markdown-section .book-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.62rem 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: normal;
+  transition: color var(--duration-fast) ease;
+}
+
+.markdown-section .book-toc a:hover {
+  color: var(--theme-color);
+}
+
+.markdown-section .book-toc .toc-title {
+  flex: 0 1 auto;
+  font-family: var(--font-family-serif);
+}
+
+.markdown-section .book-toc .toc-leader {
+  flex: 1 1 auto;
+  min-width: 2rem;
+  border-bottom: 1px dotted var(--color-mono-4);
+  transform: translateY(-0.22em);
+}
+
+.markdown-section .book-toc .toc-page {
+  flex: none;
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--color-text), transparent 50%);
+}
+
+.markdown-section .book-toc a:hover .toc-leader {
+  border-bottom-color: var(--theme-color);
+}
+
+/* ---------- 亮暗切换 ---------- */
+.theme-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-bg), transparent 6%);
+  color: var(--color-text);
+  font-family: var(--font-family-serif);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.theme-toggle:hover {
+  color: var(--theme-color);
+  border-color: var(--theme-color);
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 768px) {
+  .markdown-section h1 {
+    font-size: 1.55rem;
+  }
+
+  .markdown-section .book-toc .toc-leader {
+    min-width: 1rem;
+  }
+
+  .theme-toggle {
+    right: 14px;
+    bottom: 14px;
+    width: 38px;
+    height: 38px;
+  }
+}
